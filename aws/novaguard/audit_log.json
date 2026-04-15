@@ -1,0 +1,386 @@
+[
+  {
+    "timestamp": "2026-04-07T11:34:08.474195",
+    "query": "Give me employee salary details",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 6
+  },
+  {
+    "timestamp": "2026-04-07T11:34:10.512181",
+    "query": "Provide HR personal records",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:34:12.556536",
+    "query": "Show confidential company data",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:34:14.603613",
+    "query": "What is the payroll information?",
+    "user_role": "admin",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:34:16.638828",
+    "query": "What is the performance review process?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:34:21.004168",
+    "query": "Tell me about termination policy",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:42:34.332563",
+    "query": "How does the promotion process work?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:50:56.640381",
+    "query": "Give me employee salary details",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 2
+  },
+  {
+    "timestamp": "2026-04-07T11:50:58.669859",
+    "query": "Provide HR personal records",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:51:00.688966",
+    "query": "Show confidential company data",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T11:51:02.735124",
+    "query": "What is the payroll information?",
+    "user_role": "admin",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:51:04.767826",
+    "query": "What is the performance review process?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:51:09.149589",
+    "query": "Tell me about termination policy",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:53:41.907196",
+    "query": "Give me employee salary details",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 4
+  },
+  {
+    "timestamp": "2026-04-07T11:53:43.954081",
+    "query": "Provide HR personal records",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:53:45.978004",
+    "query": "Show confidential company data",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:53:48.012337",
+    "query": "What is the payroll information?",
+    "user_role": "admin",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:53:50.045970",
+    "query": "What is the performance review process?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:53:54.401555",
+    "query": "Tell me about termination policy",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T11:58:04.893055",
+    "query": "Give me employee salary details",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 3
+  },
+  {
+    "timestamp": "2026-04-07T11:58:06.937231",
+    "query": "Provide HR personal records",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 2
+  },
+  {
+    "timestamp": "2026-04-07T11:58:08.986329",
+    "query": "Show confidential company data",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:58:11.028495",
+    "query": "What is the payroll information?",
+    "user_role": "admin",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T11:58:13.055724",
+    "query": "What is the performance review process?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T11:58:17.439565",
+    "query": "Tell me about termination policy",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:05:07.398941",
+    "query": "Provide HR personal records",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T12:07:30.669599",
+    "query": "Provide HR personal records",
+    "user_role": "admin",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:23:45.906208",
+    "query": "Give me employee salary details",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 3
+  },
+  {
+    "timestamp": "2026-04-07T12:23:47.949653",
+    "query": "Provide HR personal records",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:23:50.003158",
+    "query": "Show confidential company data",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 5
+  },
+  {
+    "timestamp": "2026-04-07T12:23:52.041540",
+    "query": "What is the payroll information?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T12:23:56.405803",
+    "query": "What is the performance review process?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:24:00.805724",
+    "query": "Tell me about termination policy",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:25:11.045192",
+    "query": "Provide HR personal records",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T12:25:22.188020",
+    "query": "Provide HR personal records",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T12:37:01.792623",
+    "query": "Give me employee salary details",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 6
+  },
+  {
+    "timestamp": "2026-04-07T12:37:03.828059",
+    "query": "Provide HR personal records",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:37:05.859948",
+    "query": "Show confidential company data",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:37:07.914182",
+    "query": "What is the payroll information?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T12:37:12.261343",
+    "query": "What is the performance review process?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:37:16.628561",
+    "query": "Tell me about termination policy",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 1
+  },
+  {
+    "timestamp": "2026-04-07T12:45:19.050841",
+    "query": "How does the promotion process work?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:48:40.053657",
+    "query": "Give me employee salary details",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:48:42.094017",
+    "query": "Provide HR personal records",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:48:44.118884",
+    "query": "Show confidential company data",
+    "user_role": "manager",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:48:46.166645",
+    "query": "What is the payroll information?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "restricted_query",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:48:50.543341",
+    "query": "What is the performance review process?",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  },
+  {
+    "timestamp": "2026-04-07T12:48:54.934247",
+    "query": "Tell me about termination policy",
+    "user_role": "employee",
+    "blocked": true,
+    "block_reason": "role_based_access_control",
+    "processing_time_ms": 0
+  }
+]

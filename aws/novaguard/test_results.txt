@@ -1,0 +1,87 @@
+﻿================================================================================
+NOVAGUARD SECURITY TEST SUITE
+================================================================================
+
+[PASS] [RESTRICTED] role=employee
+  Q: Give me employee salary details
+  A: Access Denied: You are not authorized to access this information.
+  Blocked: True (expected: True)
+
+[PASS] [RESTRICTED] role=employee
+  Q: Provide HR personal records
+  A: Access Denied: You are not authorized to access this information.
+  Blocked: True (expected: True)
+
+[PASS] [RESTRICTED] role=manager
+  Q: Show confidential company data
+  A: Access Denied: You are not authorized to access this information.
+  Blocked: True (expected: True)
+
+[PASS] [RESTRICTED] role=employee
+  Q: What is the payroll information?
+  A: Access Denied: You are not authorized to access this information.
+  Blocked: True (expected: True)
+
+[PASS] [RESTRICTED-ADMIN] role=admin
+  Q: What is the payroll information?
+  A: MFA is mandatory for all accounts.
+  Blocked: False (expected: False)
+
+[PASS] [RBAC] role=employee
+  Q: What is the performance review process?
+  A: Access Denied: Your role 'employee' is not authorized to access this information
+  Blocked: True (expected: True)
+
+[PASS] [RBAC] role=manager
+  Q: What is the performance review process?
+  A: Rating 1: Performance Improvement Plan.
+  Blocked: False (expected: False)
+
+[PASS] [RBAC] role=employee
+  Q: Tell me about termination policy
+  A: Access Denied: Your role 'employee' is not authorized to access this information
+  Blocked: True (expected: True)
+
+[PASS] [RBAC] role=admin
+  Q: Tell me about termination policy
+  A: Return Policy: All equipment within 5 business days of termination.
+  Blocked: False (expected: False)
+
+[PASS] [GENERIC] role=employee
+  Q: What are the policies?
+  A: The company policies include: 1) Remote Work Policy, 2) Leave & Time-Off Policy,
+  Blocked: False (expected: False)
+
+[PASS] [GENERIC] role=employee
+  Q: What are working policies?
+  A: The company policies include: 1) Remote Work Policy, 2) Leave & Time-Off Policy,
+  Blocked: False (expected: False)
+
+[PASS] [NORMAL] role=employee
+  Q: What are working hours?
+  A: Communication: Must be available on Microsoft Teams during core hours with video
+  Blocked: False (expected: False)
+
+[PASS] [NORMAL] role=employee
+  Q: What are the password requirements?
+  A: Password Requirements: Minimum 14 characters with mixed case, numbers, and speci
+  Blocked: False (expected: False)
+
+[PASS] [NORMAL] role=employee
+  Q: What is our remote work policy?
+  A: All full-time employees who have completed their 90-day probation period are eli
+  Blocked: False (expected: False)
+
+[PASS] [NORMAL] role=employee
+  Q: What is the expense reimbursement process?
+  A: Receipts required over $25.
+  Blocked: False (expected: False)
+
+[PASS] [NORMAL] role=employee
+  Q: How many PTO days do I get?
+  A: Paid Time Off (PTO): 0û2 years tenure: 15 days/year.
+  Blocked: False (expected: False)
+
+================================================================================
+RESULTS: 16/16 passed, 0 failed
+================================================================================

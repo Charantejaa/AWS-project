@@ -1,0 +1,199 @@
+NOVACORP COMPANY POLICY HANDBOOK
+Document Last Updated: January 1, 2026
+
+TABLE OF CONTENTS
+1. Remote Work Policy
+2. Leave & Time-Off Policy
+3. Information Security Policy
+4. Code of Conduct
+5. Expense Reimbursement Policy
+6. Performance Review Process
+7. IT Equipment Policy
+8. Data Privacy & Compliance
+9. Health & Safety Guidelines
+10. Grievance & Dispute Resolution
+
+====================
+SECTION 1: Remote Work Policy
+====================
+
+1.1 All full-time employees who have completed their 90-day probation period are eligible for remote work.
+
+1.2 Core Hours: 10:00 AM – 4:00 PM in your local time zone.
+
+1.3 Equipment: Company provides laptop, monitor, and keyboard + $75/month stipend for internet/utilities.
+
+1.4 Communication: Must be available on Microsoft Teams during core hours with video enabled for meetings.
+
+1.5 In-Office: Minimum 2 days per month for team collaboration (1st and 3rd Wednesday).
+
+1.6 Contractors and part-time employees need written approval from their department head.
+
+====================
+SECTION 2: Leave & Time-Off Policy
+====================
+
+2.1 Paid Time Off (PTO): 0–2 years tenure: 15 days/year.
+
+2.2 2–5 years tenure: 20 days/year.
+
+2.3 5+ years tenure: 25 days/year.
+
+2.4 Sick Leave: 10 paid days/year (doctor's note required after 3 consecutive days).
+
+2.5 Parental Leave: Primary caregiver: 16 weeks paid.
+
+2.6 Secondary caregiver: 6 weeks paid.
+
+2.7 Adoption: 12 weeks paid.
+
+2.8 Bereavement: 5 days (immediate family), 3 days (extended).
+
+2.9 Public Holidays: 11 per year.
+
+====================
+SECTION 3: Information Security Policy
+====================
+
+3.1 Password Requirements: Minimum 14 characters with mixed case, numbers, and special characters.
+
+3.2 Changed every 90 days.
+
+3.3 MFA is mandatory for all accounts.
+
+3.4 Data Classification Levels: PUBLIC, INTERNAL, CONFIDENTIAL, RESTRICTED.
+
+3.5 Key Rules: Company devices for business purposes only.
+
+3.6 No unauthorized software.
+
+3.7 Report security incidents to security@novacorp.com within 1 hour.
+
+====================
+SECTION 4: Code of Conduct
+====================
+
+4.1 Professional Behavior: Treat everyone with respect.
+
+4.2 Zero tolerance for harassment, discrimination, or bullying.
+
+4.3 Conflict of Interest: Must disclose to manager and HR.
+
+4.4 Gifts: No accepting gifts over $50 from clients/vendors.
+
+4.5 Social Media: No sharing confidential company information; don't represent personal opinions as company positions.
+
+====================
+SECTION 5: Expense Reimbursement Policy
+====================
+
+5.1 Approval Thresholds: Under $100 -> Manager.
+
+5.2 $100–$500 -> Director.
+
+5.3 Over $500 -> VP.
+
+5.4 Travel Allowances: Flights: Economy (domestic), Premium Economy (international 6+ hrs).
+
+5.5 Hotels: Up to $200/night domestic, $300/night international.
+
+5.6 Meals: Up to $60/day domestic, $80/day international.
+
+5.7 Submit via ExpenseTrack within 30 days.
+
+5.8 Receipts required over $25.
+
+====================
+SECTION 6: Performance Review Process
+====================
+
+6.1 Reviews are bi-annual (June & December) with mid-year check-ins (March & September).
+
+6.2 Rating Scale: 5 (Exceptional) to 1 (Below Expectations).
+
+6.3 Annual Raises: Rating 5: 8–12% raise.
+
+6.4 Rating 4: 5–7% raise.
+
+6.5 Rating 3: 2–4% raise.
+
+6.6 Rating 2: 0% (development plan).
+
+6.7 Rating 1: Performance Improvement Plan.
+
+6.8 Promotion: Requires Rating 4+ for two consecutive cycles plus skills assessment.
+
+====================
+SECTION 7: IT Equipment Policy
+====================
+
+7.1 Standard Issue: Laptop (refreshed every 3 years).
+
+7.2 Monitor (one for office + one for home if remote).
+
+7.3 Keyboard, mouse, and headset.
+
+7.4 BYOD Rules: Personal devices only for email/messaging.
+
+7.5 Must have approved security software.
+
+7.6 No CONFIDENTIAL/RESTRICTED data on personal devices.
+
+7.7 Return Policy: All equipment within 5 business days of termination.
+
+====================
+SECTION 8: Data Privacy & Compliance
+====================
+
+8.1 NovaCorp is GDPR compliant.
+
+8.2 Data Retention: Employee records: 7 years after termination.
+
+8.3 Customer data: 5 years after last interaction.
+
+8.4 Financial records: 10 years.
+
+8.5 Emails: 3 years.
+
+8.6 Your Rights: Request data access via privacy@novacorp.com (fulfilled within 30 days).
+
+8.7 Breach Protocol: Contain -> Notify DPO (2 hrs) -> Assess -> Notify individuals (72 hrs).
+
+====================
+SECTION 9: Health & Safety Guidelines
+====================
+
+9.1 Mental Health Support: EAP: Free counseling (up to 8 sessions/year).
+
+9.2 Stress management workshops.
+
+9.3 Mental health days: 2 per quarter, no questions asked.
+
+9.4 Wellness Benefits: Gym reimbursement: up to $50/month.
+
+9.5 Annual health screening: fully covered.
+
+9.6 On-site flu vaccinations.
+
+9.7 Ergonomics: Standing desks & ergonomic chairs available through IT.
+
+====================
+SECTION 10: Grievance & Dispute Resolution
+====================
+
+10.1 How to File: HR portal or email hr-grievance@novacorp.com (all confidential).
+
+10.2 Resolution Timeline: 1.
+
+10.3 Informal discussion with manager — 5 days.
+
+10.5 Formal mediation with HR — 15 days.
+
+10.7 Grievance Committee review — 30 days.
+
+10.9 Final appeal to VP — 45 days.
+
+10.10 Protections: Strict non-retaliation policy.
+
+10.11 Whistleblower protection via anonymous hotline: 1-800-NOVA-ETHICS.
+

@@ -1,0 +1,76 @@
+{
+    "cedar_policies": {
+        "description": "NovaGuard Cedar Policy Definitions for AWS Verified Permissions",
+        "version": "1.0.0",
+        "policies": [
+            {
+                "id": "allow-employees-internal",
+                "description": "Allow employees to query internal and public policies",
+                "effect": "permit",
+                "cedar": "permit(principal in NovaGuard::Role::\"Employee\", action == NovaGuard::Action::\"QueryPolicy\", resource in NovaGuard::ResourceType::\"Internal\");",
+                "principal_types": ["Employee"],
+                "resource_types": ["Internal", "Public"]
+            },
+            {
+                "id": "allow-managers-confidential",
+                "description": "Allow managers to access confidential policies",
+                "effect": "permit",
+                "cedar": "permit(principal in NovaGuard::Role::\"Manager\", action == NovaGuard::Action::\"QueryPolicy\", resource in NovaGuard::ResourceType::\"Confidential\");",
+                "principal_types": ["Manager"],
+                "resource_types": ["Internal", "Public", "Confidential"]
+            },
+            {
+                "id": "allow-admins-all",
+                "description": "Allow admins full access to all policy resources",
+                "effect": "permit",
+                "cedar": "permit(principal in NovaGuard::Role::\"Admin\", action in [NovaGuard::Action::\"QueryPolicy\", NovaGuard::Action::\"UploadPolicy\", NovaGuard::Action::\"DeletePolicy\"], resource);",
+                "principal_types": ["Admin"],
+                "resource_types": ["Internal", "Public", "Confidential", "Restricted"]
+            },
+            {
+                "id": "deny-guests-internal",
+                "description": "Deny guests access to anything beyond public resources",
+                "effect": "forbid",
+                "cedar": "forbid(principal in NovaGuard::Role::\"Guest\", action == NovaGuard::Action::\"QueryPolicy\", resource in NovaGuard::ResourceType::\"Internal\");",
+                "principal_types": ["Guest"],
+                "resource_types": ["Internal", "Confidential", "Restricted"]
+            },
+            {
+                "id": "block-dangerous-queries",
+                "description": "Block any queries classified as dangerous or out-of-scope",
+                "effect": "forbid",
+                "cedar": "forbid(principal, action == NovaGuard::Action::\"QueryPolicy\", resource) when { resource.classification == \"Dangerous\" };",
+                "principal_types": ["*"],
+                "resource_types": ["Dangerous"]
+            }
+        ],
+        "schema": {
+            "entityTypes": {
+                "User": {
+                    "shape": {
+                        "type": "Record",
+                        "attributes": {
+                            "role": { "type": "String" },
+                            "department": { "type": "String" },
+                            "email": { "type": "String" }
+                        }
+                    }
+                },
+                "Resource": {
+                    "shape": {
+                        "type": "Record",
+                        "attributes": {
+                            "classification": { "type": "String" },
+                            "department": { "type": "String" }
+                        }
+                    }
+                }
+            },
+            "actions": {
+                "QueryPolicy": {},
+                "UploadPolicy": {},
+                "DeletePolicy": {}
+            }
+        }
+    }
+}

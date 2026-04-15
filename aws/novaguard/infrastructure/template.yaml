@@ -1,0 +1,265 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  NovaGuard - Serverless AI Policy Firewall & Hallucination Guardrail
+  A Safe-by-Design AI gateway using Amazon Bedrock, S3 Vector Engine,
+  and AWS Cedar for cost-effective policy-grounded AI responses.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+    Description: Deployment environment
+
+  ProjectName:
+    Type: String
+    Default: novaguard
+    Description: Project name used for resource naming
+
+  BedrockModelId:
+    Type: String
+    Default: amazon.nova-micro-v1:0
+    Description: Bedrock model ID (Nova Micro for cost efficiency)
+
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: CORS allowed origin (restrict in production)
+
+  KnowledgeBaseIdParam:
+    Type: String
+    Default: 'PLACEHOLDER'
+    Description: >
+      Bedrock Knowledge Base ID. Create this manually in the console first,
+      then paste the ID here before deploying.
+
+  PolicyStoreIdParam:
+    Type: String
+    Default: 'PLACEHOLDER'
+    Description: >
+      AWS Verified Permissions Policy Store ID. Create this manually in the
+      console first, then paste the ID here before deploying.
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 256
+    Runtime: python3.12
+    Environment:
+      Variables:
+        ENVIRONMENT: !Ref Environment
+        PROJECT_NAME: !Ref ProjectName
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+        POLICY_BUCKET: !Ref PolicyBucket
+        KNOWLEDGE_BASE_ID: !Ref KnowledgeBaseIdParam
+        POLICY_STORE_ID: !Ref PolicyStoreIdParam
+
+  Api:
+    Cors:
+      AllowMethods: "'GET,POST,OPTIONS'"
+      AllowHeaders: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-User-Role'"
+      AllowOrigin: !Sub "'${AllowedOrigin}'"
+
+Resources:
+  # ==========================================
+  # S3 BUCKET - Policy Document Storage
+  # ==========================================
+  PolicyBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${ProjectName}-policy-store-${AWS::AccountId}-${Environment}'
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: CleanupOldVersions
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ==========================================
+  # API GATEWAY - REST API
+  # ==========================================
+  NovaGuardApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !Sub '${ProjectName}-api-${Environment}'
+      StageName: !Ref Environment
+      Description: NovaGuard AI Policy Firewall API
+      EndpointConfiguration:
+        Type: REGIONAL
+
+  # ==========================================
+  # LAMBDA FUNCTION - Query Handler
+  # ==========================================
+  QueryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${ProjectName}-query-handler-${Environment}'
+      Handler: handler.lambda_handler
+      CodeUri: ../lambda/
+      Description: Handles user queries through the NovaGuard pipeline
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            # Bedrock permissions
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:Retrieve
+                - bedrock:RetrieveAndGenerate
+              Resource: '*'
+            # S3 permissions
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+                - s3:ListBucket
+              Resource:
+                - !GetAtt PolicyBucket.Arn
+                - !Sub '${PolicyBucket.Arn}/*'
+            # Verified Permissions
+            - Effect: Allow
+              Action:
+                - verifiedpermissions:IsAuthorized
+              Resource: '*'
+            # CloudWatch Logs
+            - Effect: Allow
+              Action:
+                - logs:CreateLogGroup
+                - logs:CreateLogStream
+                - logs:PutLogEvents
+              Resource: '*'
+      Events:
+        QueryEndpoint:
+          Type: Api
+          Properties:
+            RestApiId: !Ref NovaGuardApi
+            Path: /query
+            Method: post
+        HealthCheck:
+          Type: Api
+          Properties:
+            RestApiId: !Ref NovaGuardApi
+            Path: /health
+            Method: get
+      Tags:
+        Project: !Ref ProjectName
+        Environment: !Ref Environment
+
+  # ==========================================
+  # LAMBDA FUNCTION - Admin / Policy Upload
+  # ==========================================
+  AdminFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${ProjectName}-admin-handler-${Environment}'
+      Handler: admin_handler.lambda_handler
+      CodeUri: ../lambda/
+      Description: Handles admin operations (policy upload, status checks)
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - s3:PutObject
+                - s3:GetObject
+                - s3:ListBucket
+                - s3:DeleteObject
+              Resource:
+                - !GetAtt PolicyBucket.Arn
+                - !Sub '${PolicyBucket.Arn}/*'
+            - Effect: Allow
+              Action:
+                - bedrock:GetKnowledgeBase
+                - bedrock:ListKnowledgeBases
+              Resource: '*'
+            - Effect: Allow
+              Action:
+                - logs:CreateLogGroup
+                - logs:CreateLogStream
+                - logs:PutLogEvents
+              Resource: '*'
+      Events:
+        UploadPolicy:
+          Type: Api
+          Properties:
+            RestApiId: !Ref NovaGuardApi
+            Path: /admin/upload
+            Method: post
+        GetStatus:
+          Type: Api
+          Properties:
+            RestApiId: !Ref NovaGuardApi
+            Path: /admin/status
+            Method: get
+      Tags:
+        Project: !Ref ProjectName
+        Environment: !Ref Environment
+
+  # ==========================================
+  # CLOUDWATCH - Log Groups with Retention
+  # ==========================================
+  QueryLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ProjectName}-query-handler-${Environment}'
+      RetentionInDays: 7  # Keep logs short to save costs
+    DeletionPolicy: Delete
+
+  AdminLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ProjectName}-admin-handler-${Environment}'
+      RetentionInDays: 7
+    DeletionPolicy: Delete
+
+  # ==========================================
+  # CloudWatch Alarm - Cost Safety Net
+  # ==========================================
+  LambdaErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${ProjectName}-high-error-rate-${Environment}'
+      AlarmDescription: Triggers when Lambda errors exceed threshold (possible runaway costs)
+      MetricName: Errors
+      Namespace: AWS/Lambda
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 10
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref QueryFunction
+
+Outputs:
+  ApiEndpoint:
+    Description: NovaGuard API Gateway Endpoint URL
+    Value: !Sub 'https://${NovaGuardApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}'
+
+  PolicyBucketName:
+    Description: S3 Bucket for policy documents
+    Value: !Ref PolicyBucket
+
+  QueryFunctionArn:
+    Description: Query Lambda Function ARN
+    Value: !GetAtt QueryFunction.Arn
+
+  AdminFunctionArn:
+    Description: Admin Lambda Function ARN
+    Value: !GetAtt AdminFunction.Arn
